@@ -127,6 +127,12 @@ void migrate(String file) async {
 }
 ```
 
+An initializer containing an immediate `await` is also excluded when the awaited
+result is wrapped in a method, property, index or arithmetic expression. For example,
+`(await repository.pending()).toList()` must execute again after a write or reopening
+the database; reusing the earlier list would read stale state. An await inside an
+uninvoked callback is not an immediate suspension of the initializer.
+
 An ordinary method call is still reported: `order.total()` is assumed to be a
 computation you would rather do once. If yours is not — if calling it twice is
 the point — silence the line with `// ignore: many_lints/use_existing_variable`.

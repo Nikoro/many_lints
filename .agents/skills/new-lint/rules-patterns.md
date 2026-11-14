@@ -291,6 +291,22 @@ bool isExpressionExactlyType(Expression expression, TypeChecker checker) {
 
 ### Node Registration
 
+**Await inside an initializer wrapper:**
+
+Use `containsAwait(initializer)` from `lib/src/async_guard_utils.dart` when a rule
+must distinguish an immediately awaited computation from a reusable value. Checking
+only `initializer is AwaitExpression` misses `(await query()).toNullable()`, property
+access and arithmetic around the awaited result. The shared visitor stops at nested
+function declarations and expressions; an uninvoked async callback is not immediate
+execution. This does not establish that ordinary synchronous method calls are pure.
+
+```dart
+if (containsAwait(expression)) return true;
+```
+
+**Reference:** `lib/src/rules/use_existing_variable.dart:79`; wrapper cases are
+exercised by `test/use_existing_variable_test.dart`, verified 2026-11-14.
+
 Register specific AST node types you want to visit:
 
 | Registration | Visits |

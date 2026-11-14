@@ -491,6 +491,23 @@ void fn() async {
 ''');
   }
 
+  Future<void> test_repeatedWrappedAwait_noLint() async {
+    for (final expression in [
+      '(await read()).toString()',
+      '(await read()).isEven',
+      '(await read()) + 1',
+      '[await read()].first',
+    ]) {
+      await assertNoDiagnostics('''
+Future<int> read() async => 42;
+void fn() async {
+  final value = $expression;
+  print($expression);
+}
+''');
+    }
+  }
+
   Future<void> test_repeatedCascade_noLint() async {
     await assertNoDiagnostics(r'''
 void fn() {
@@ -511,15 +528,19 @@ void fn() {
 ''');
   }
 
-  Future<void> test_pureMethodCallStillReported() async {
-    await assertDiagnostics(
-      r'''
-void fn(List<int> list) {
-  final copy = list.toList();
-  print(list.toList());
+  Future<void> test_uninvokedAsyncCallbackDoesNotHideReusableCall() async {
+    const expression = 'accepts(() async => await read())';
+    const source =
+        '''
+Future<int> read() async => 42;
+bool accepts(Future<int> Function() callback) => true;
+void fn() {
+  final value = $expression;
+  print($expression);
 }
-''',
-      [lint(64, 13)],
-    );
+''';
+    await assertDiagnostics(source, [
+      lint(source.lastIndexOf(expression), expression.length),
+    ]);
   }
 }

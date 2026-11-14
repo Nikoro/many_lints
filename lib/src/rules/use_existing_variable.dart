@@ -4,6 +4,7 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 
+import '../async_guard_utils.dart';
 import '../many_lints_rule.dart';
 
 class UseExistingVariable extends ManyLintsRule {
@@ -41,7 +42,7 @@ class _Visitor extends SimpleAstVisitor<void> {
 
   @override
   void visitBlock(Block node) {
-    final variables = <_VariableInfo>[];
+    final variables = <_VariableInitializer>[];
 
     for (final statement in node.statements) {
       if (variables.isNotEmpty) {
@@ -75,9 +76,9 @@ class _Visitor extends SimpleAstVisitor<void> {
   }
 
   static bool _producesFreshValueEachTime(Expression expression) {
+    if (containsAwait(expression)) return true;
     return switch (expression) {
       InstanceCreationExpression() => true,
-      AwaitExpression() => true,
       CascadeExpression() => true,
       ParenthesizedExpression(:final expression) => _producesFreshValueEachTime(
         expression,
@@ -105,12 +106,12 @@ class _Visitor extends SimpleAstVisitor<void> {
   }
 }
 
-typedef _VariableInfo = ({String name, String initializerSource});
+typedef _VariableInitializer = ({String name, String initializerSource});
 
 typedef _DuplicateMatch = ({AstNode node, String variableName});
 
 class _DuplicateExpressionFinder extends RecursiveAstVisitor<void> {
-  final List<_VariableInfo> variables;
+  final List<_VariableInitializer> variables;
   final List<_DuplicateMatch> matches = [];
 
   _DuplicateExpressionFinder(this.variables);

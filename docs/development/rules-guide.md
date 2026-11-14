@@ -17,6 +17,11 @@ For class prefix/suffix naming rules, use the `ClassAffixValidator` base class �
 
 ## Key Concepts
 
+- **Awaited initializer reuse**: use `containsAwait` from `async_guard_utils.dart`
+  rather than testing only `initializer is AwaitExpression`. Method/property or
+  arithmetic wrappers can contain a fresh awaited query. The helper stops at nested
+  function bodies so a callback's future await does not count as immediate execution.
+
 - **TypeChecker** (`../type_checker.dart`) — type matching: `fromName()`, `fromUrl()`, `isSuperOf()`, `isAssignableFromType()`
 - **Type inference** (`../type_inference.dart`) — `inferContextType()`, `resolveReturnType()`, `isTypeCompatible()`
 - **AST helpers** (`../ast_node_analysis.dart`) — `isExpressionExactlyType()`, `maybeGetSingleReturnExpression()`, `firstWhereOrNull`, `enclosingClassDeclaration()`, `hasOverrideAnnotation()`, `negateExpression()`, `buildEveryReplacement()`, `namedArgumentValue()` / `namedArgumentNode()` (prefer these over a hand-rolled `whereType<NamedArgument>().firstWhereOrNull(...)` for an exact-name lookup), `enclosingOfType<T>()`, `indentOf()`, `resolveWidgetCall()`
