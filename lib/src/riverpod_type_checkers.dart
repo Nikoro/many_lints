@@ -69,3 +69,99 @@ const providerScopeChecker = TypeChecker.any([
     packageName: 'flutter_riverpod',
   ),
 ]);
+
+const bareProviderChecker = TypeChecker.any([
+  TypeChecker.fromName('Provider', packageName: 'riverpod'),
+  TypeChecker.fromName('AutoDisposeProvider', packageName: 'riverpod'),
+  TypeChecker.fromName('ProviderFamily', packageName: 'riverpod'),
+  TypeChecker.fromName('AutoDisposeProviderFamily', packageName: 'riverpod'),
+  TypeChecker.fromName('FutureProvider', packageName: 'riverpod'),
+  TypeChecker.fromName('AutoDisposeFutureProvider', packageName: 'riverpod'),
+  TypeChecker.fromName('FutureProviderFamily', packageName: 'riverpod'),
+  TypeChecker.fromName(
+    'AutoDisposeFutureProviderFamily',
+    packageName: 'riverpod',
+  ),
+  TypeChecker.fromName('StreamProvider', packageName: 'riverpod'),
+  TypeChecker.fromName('AutoDisposeStreamProvider', packageName: 'riverpod'),
+  TypeChecker.fromName('StreamProviderFamily', packageName: 'riverpod'),
+  TypeChecker.fromName(
+    'AutoDisposeStreamProviderFamily',
+    packageName: 'riverpod',
+  ),
+  TypeChecker.fromName('Provider', packageName: 'flutter_riverpod'),
+  TypeChecker.fromName('AutoDisposeProvider', packageName: 'flutter_riverpod'),
+  TypeChecker.fromName('FutureProvider', packageName: 'flutter_riverpod'),
+  TypeChecker.fromName(
+    'AutoDisposeFutureProvider',
+    packageName: 'flutter_riverpod',
+  ),
+  TypeChecker.fromName('StreamProvider', packageName: 'flutter_riverpod'),
+  TypeChecker.fromName(
+    'AutoDisposeStreamProvider',
+    packageName: 'flutter_riverpod',
+  ),
+  TypeChecker.fromName('Provider', packageName: 'hooks_riverpod'),
+  TypeChecker.fromName('AutoDisposeProvider', packageName: 'hooks_riverpod'),
+  TypeChecker.fromName('FutureProvider', packageName: 'hooks_riverpod'),
+  TypeChecker.fromName(
+    'AutoDisposeFutureProvider',
+    packageName: 'hooks_riverpod',
+  ),
+  TypeChecker.fromName('StreamProvider', packageName: 'hooks_riverpod'),
+  TypeChecker.fromName(
+    'AutoDisposeStreamProvider',
+    packageName: 'hooks_riverpod',
+  ),
+]);
+
+const bareProviderBuilderChecker = TypeChecker.any([
+  TypeChecker.fromName('ProviderBuilder', packageName: 'riverpod'),
+  TypeChecker.fromName('AutoDisposeProviderBuilder', packageName: 'riverpod'),
+  TypeChecker.fromName('ProviderFamilyBuilder', packageName: 'riverpod'),
+  TypeChecker.fromName(
+    'AutoDisposeProviderFamilyBuilder',
+    packageName: 'riverpod',
+  ),
+  TypeChecker.fromName('FutureProviderBuilder', packageName: 'riverpod'),
+  TypeChecker.fromName(
+    'AutoDisposeFutureProviderBuilder',
+    packageName: 'riverpod',
+  ),
+  TypeChecker.fromName('FutureProviderFamilyBuilder', packageName: 'riverpod'),
+  TypeChecker.fromName(
+    'AutoDisposeFutureProviderFamilyBuilder',
+    packageName: 'riverpod',
+  ),
+  TypeChecker.fromName('StreamProviderBuilder', packageName: 'riverpod'),
+  TypeChecker.fromName(
+    'AutoDisposeStreamProviderBuilder',
+    packageName: 'riverpod',
+  ),
+  TypeChecker.fromName('StreamProviderFamilyBuilder', packageName: 'riverpod'),
+  TypeChecker.fromName(
+    'AutoDisposeStreamProviderFamilyBuilder',
+    packageName: 'riverpod',
+  ),
+  TypeChecker.fromName('ProviderBuilder', packageName: 'flutter_riverpod'),
+  TypeChecker.fromName(
+    'AutoDisposeProviderBuilder',
+    packageName: 'flutter_riverpod',
+  ),
+  TypeChecker.fromName(
+    'FutureProviderBuilder',
+    packageName: 'flutter_riverpod',
+  ),
+  TypeChecker.fromName(
+    'AutoDisposeFutureProviderBuilder',
+    packageName: 'flutter_riverpod',
+  ),
+  TypeChecker.fromName(
+    'StreamProviderBuilder',
+    packageName: 'flutter_riverpod',
+  ),
+  TypeChecker.fromName(
+    'AutoDisposeStreamProviderBuilder',
+    packageName: 'flutter_riverpod',
+  ),
+]);

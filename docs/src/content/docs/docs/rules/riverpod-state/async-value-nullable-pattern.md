@@ -118,7 +118,7 @@ To keep the rule on but skip certain paths, use [per-rule `exclude`](/many_lints
 
 ## Related rules
 
+- [`avoid_async_in_bare_provider`](/many_lints/docs/rules/riverpod-state/avoid-async-in-bare-provider/) — Avoid async logic inside a bare Riverpod provider body.
 - [`avoid_build_context_in_providers`](/many_lints/docs/rules/riverpod-state/avoid-build-context-in-providers/) — Providers outlive widgets, so they should not receive a BuildContext.
 - [`avoid_ref_inside_state_dispose`](/many_lints/docs/rules/riverpod-state/avoid-ref-inside-state-dispose/) — Avoid accessing ref inside the dispose method of a ConsumerState.
 - [`avoid_ref_read_inside_build`](/many_lints/docs/rules/riverpod-state/avoid-ref-read-inside-build/) — Subscribe in build; do not read once.
-- [`avoid_ref_watch_outside_build`](/many_lints/docs/rules/riverpod-state/avoid-ref-watch-outside-build/) — Subscribe only in build; read once everywhere else.

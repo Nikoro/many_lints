@@ -4,6 +4,7 @@ import 'package:analyzer/dart/analysis/features.dart';
 import 'package:analyzer/dart/analysis/utilities.dart';
 import 'package:test/test.dart';
 
+import 'drift_stub.dart';
 import 'fix_harness.dart';
 import 'fpdart_stub.dart';
 
@@ -54,10 +55,14 @@ void main() {
     test("docs Don't example reports: $rule", () async {
       final source = _wrap(page.dontSnippet!, page)!;
 
+      final packages = <String, String>{
+        if (page.needsFlutter) 'flutter': flutterWidgets,
+        if (page.needsDrift) 'drift': driftWidgets,
+      };
       final codes = await harness.diagnosticsFor(
         source,
         rule,
-        packages: page.needsFlutter ? {'flutter': flutterWidgets} : const {},
+        packages: packages,
         multiFilePackages: page.needsFpdart
             ? {'fpdart': fpdartStubFiles}
             : const {},
@@ -138,6 +143,7 @@ class _Page {
     required this.config,
     required this.needsFlutter,
     required this.needsFpdart,
+    required this.needsDrift,
   });
 
   final String path;
@@ -148,6 +154,7 @@ class _Page {
 
   final bool needsFlutter;
   final bool needsFpdart;
+  final bool needsDrift;
 }
 
 final _title = RegExp(r'^title:\s*(\S+)\s*$', multiLine: true);
@@ -190,6 +197,7 @@ List<_Page> _rulePages() {
         config: _documentedConfig(source, rule),
         needsFlutter: _mentionsFlutter(snippet),
         needsFpdart: _mentionsFpdart(snippet),
+        needsDrift: _mentionsDrift(snippet),
       ),
     );
   }
@@ -246,6 +254,13 @@ bool _mentionsFpdart(String? snippet) =>
     RegExp(
       r'\b(Either|TaskEither|IOEither|Option|Task|IO|TaskOption|IOOption|'
       r'Unit|unit)\b',
+    ).hasMatch(snippet);
+
+bool _mentionsDrift(String? snippet) =>
+    snippet != null &&
+    RegExp(
+      r'\bDatabaseConnectionUser\b|\bcustomSelect\b|\bcustomUpdate\b|'
+      r'\bcustomInsert\b|\bcustomStatement\b|package:drift',
     ).hasMatch(snippet);
 
 const _unstubbed = <String, String>{

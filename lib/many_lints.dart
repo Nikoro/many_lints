@@ -28,6 +28,8 @@ import 'package:analyzer/analysis_rule/analysis_rule.dart';
 
 import 'package:many_lints/src/rules/always_remove_listener.dart';
 import 'package:many_lints/src/rules/always_pass_global_key.dart';
+import 'package:many_lints/src/rules/avoid_async_in_bare_provider.dart';
+import 'package:many_lints/src/rules/avoid_raw_sql_sqlite_placeholders.dart';
 import 'package:many_lints/src/rules/avoid_bloc_public_methods.dart';
 import 'package:many_lints/src/rules/avoid_passing_async_when_sync_expected.dart';
 import 'package:many_lints/src/rules/avoid_passing_bloc_to_bloc.dart';
@@ -691,6 +693,8 @@ class ManyLintsPlugin extends Plugin {
     _registerWarningRule(registry, PreferUseCallback());
     _registerWarningRule(registry, PreferUsePrefix());
     _registerWarningRule(registry, UseSliverPrefix());
+    _registerWarningRule(registry, AvoidAsyncInBareProvider());
+    _registerWarningRule(registry, AvoidRawSqlSqlitePlaceholders());
     _registerRemovedRules(registry);
     _registerFixes(registry);
     _registerAssists(registry);

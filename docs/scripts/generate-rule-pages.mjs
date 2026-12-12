@@ -91,6 +91,7 @@ const CATEGORIES = {
     label: 'Riverpod State',
     rules: [
       'async_value_nullable_pattern',
+      'avoid_async_in_bare_provider',
       'avoid_build_context_in_providers',
       'avoid_ref_inside_state_dispose',
       'avoid_ref_read_inside_build',
@@ -346,6 +347,7 @@ const CATEGORIES = {
       'avoid_exit_outside_entrypoint',
       'avoid_non_null_assertion',
       'avoid_dst_unsafe_date_arithmetic',
+      'avoid_raw_sql_sqlite_placeholders',
       'avoid_default_tostring',
       'avoid_equal_expressions',
       'avoid_self_compare',

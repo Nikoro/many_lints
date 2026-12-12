@@ -67,4 +67,34 @@ class A extends Base {
       [lint(20, 1)],
     );
   }
+
+  Future<void> test_primaryConstructorExceedingNamedBudget() async {
+    await assertDiagnostics(
+      r'''
+class Workflow({
+  required int a,
+  required int b,
+  required int c,
+  required int d,
+  required int e,
+  required int f,
+  required int g,
+  required int h,
+  required int i,
+  required int j,
+  required int k,
+});
+''',
+      [lint(6, 8)],
+    );
+  }
+
+  Future<void> test_primaryConstructorWithinBudget() async {
+    await assertNoDiagnostics(r'''
+class Workflow({
+  required int a,
+  required int b,
+});
+''');
+  }
 }

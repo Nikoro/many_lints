@@ -34,6 +34,7 @@ class AvoidLongParameterList extends ManyLintsRule {
     registry.addFunctionDeclaration(this, visitor);
     registry.addMethodDeclaration(this, visitor);
     registry.addConstructorDeclaration(this, visitor);
+    registry.addPrimaryConstructorDeclaration(this, visitor);
   }
 }
 
@@ -61,6 +62,10 @@ class _Visitor extends SimpleAstVisitor<void> {
   @override
   void visitConstructorDeclaration(ConstructorDeclaration node) =>
       _check(node.parameters, node.name, node);
+
+  @override
+  void visitPrimaryConstructorDeclaration(PrimaryConstructorDeclaration node) =>
+      _check(node.formalParameters, node.typeName, node);
 
   void _check(FormalParameterList? parameters, Token? name, AstNode? fallback) {
     if (parameters == null) return;

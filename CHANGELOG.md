@@ -1,5 +1,22 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- `avoid_async_in_bare_provider` (Riverpod state, outside every preset) flags
+  `async` and `async*` callback bodies inside bare `Provider`, `FutureProvider`,
+  and `StreamProvider` declarations.
+- `avoid_raw_sql_sqlite_placeholders` (code quality, outside every preset) flags
+  SQLite `?` parameter placeholders in raw SQL strings passed to Drift's
+  `customSelect`, `customUpdate`, `customInsert`, or `customStatement`.
+
+### Fixed
+
+- `avoid_long_parameter_list` now checks Dart 3.13+ primary constructors
+  (`PrimaryConstructorDeclaration`) in addition to generative constructors,
+  functions, and methods.
+
 ## [1.3.0] - 2026-11-12
 
 ### Added

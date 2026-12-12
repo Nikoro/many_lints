@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-Many Lints provides 264 opt-in rules. Choose a category below, or use
+Many Lints provides 266 opt-in rules. Choose a category below, or use
 the site search when you already know the API or pattern you want to check.
 
 <a id="architecture"></a>
@@ -96,7 +96,7 @@ the site search when you already know the API or pattern you want to check.
 
 <a id="code-quality"></a>
 
-## Code quality (35)
+## Code quality (36)
 
 - [`avoid_accessing_other_classes_private_members`](/many_lints/docs/rules/code-quality/avoid-accessing-other-classes-private-members/) — Make the underscore mean what everyone reads it as.
 - [`avoid_commented_out_code`](/many_lints/docs/rules/code-quality/avoid-commented-out-code/) — Detect and flag commented-out code.
@@ -111,6 +111,7 @@ the site search when you already know the API or pattern you want to check.
 - [`avoid_long_functions`](/many_lints/docs/rules/code-quality/avoid-long-functions/) — Keep function bodies within a line budget.
 - [`avoid_long_parameter_list`](/many_lints/docs/rules/code-quality/avoid-long-parameter-list/) — Keep parameter lists within a budget.
 - [`avoid_non_null_assertion`](/many_lints/docs/rules/code-quality/avoid-non-null-assertion/) — Don't assert away null with the ! operator.
+- [`avoid_raw_sql_sqlite_placeholders`](/many_lints/docs/rules/code-quality/avoid-raw-sql-sqlite-placeholders/) — Avoid SQLite '?' placeholders in raw Drift SQL queries.
 - [`avoid_self_compare`](/many_lints/docs/rules/code-quality/avoid-self-compare/) — Flag a value compared against itself with compareTo.
 - [`avoid_shadowed_extension_methods`](/many_lints/docs/rules/code-quality/avoid-shadowed-extension-methods/) — An extension member the extended type already has.
 - [`avoid_todo_comments`](/many_lints/docs/rules/code-quality/avoid-todo-comments/) — Detect TODO comments that reference no tracked issue.
@@ -262,9 +263,10 @@ the site search when you already know the API or pattern you want to check.
 
 <a id="riverpod-state"></a>
 
-## Riverpod state (9)
+## Riverpod state (10)
 
 - [`async_value_nullable_pattern`](/many_lints/docs/rules/riverpod-state/async-value-nullable-pattern/) — Matching AsyncValue(:final value?) on a nullable value hides a legitimate null result.
+- [`avoid_async_in_bare_provider`](/many_lints/docs/rules/riverpod-state/avoid-async-in-bare-provider/) — Avoid async logic inside a bare Riverpod provider body.
 - [`avoid_build_context_in_providers`](/many_lints/docs/rules/riverpod-state/avoid-build-context-in-providers/) — Providers outlive widgets, so they should not receive a BuildContext.
 - [`avoid_ref_inside_state_dispose`](/many_lints/docs/rules/riverpod-state/avoid-ref-inside-state-dispose/) — Avoid accessing ref inside the dispose method of a ConsumerState.
 - [`avoid_ref_read_inside_build`](/many_lints/docs/rules/riverpod-state/avoid-ref-read-inside-build/) — Subscribe in build; do not read once.

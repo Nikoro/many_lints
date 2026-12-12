@@ -189,6 +189,12 @@ Consequences when writing or editing a page:
   stubs do not carry, or when the snippet leans on an undeclared identifier. A
   floor test fails if that coverage shrinks, so stubbing gaps cannot quietly
   hollow the suite out. Widening a stub moves pages from skipped to checked.
+- **Drift snippets resolve through `test/drift_stub.dart`.** Rules that pin a
+  Drift type by declaring library — such as
+  `avoid_raw_sql_sqlite_placeholders`, which keys on `DatabaseConnectionUser` —
+  need a resolvable `package:drift` stand-in (`driftWidgets`) registered for the
+  snippet's package config, or the example resolves to error types and the page
+  silently stops teaching the caught shape.
 
 ### Configurable rules use `.mdx`
 

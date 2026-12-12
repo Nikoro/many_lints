@@ -62,6 +62,7 @@ The same `rules:` block can instead live under a top-level `many_lints:` key in
 | `avoid_accessing_collections_by_constant_index` | Avoid accessing a collection by a constant index inside a loop. | — |
 | `avoid_accessing_other_classes_private_members` | Make the underscore mean what everyone reads it as. | — |
 | `avoid_ad_hoc_left_type` | A pipeline only composes when every step shares one error type. | — |
+| `avoid_async_in_bare_provider` | Avoid async logic inside a bare Riverpod provider body. | — |
 | `avoid_banned_annotations` | Ban specific annotations, optionally scoped by directory. | — |
 | `avoid_banned_exports` | Ban re-exports of specific libraries, optionally scoped by directory. | — |
 | `avoid_banned_imports` | Ban imports of specific libraries, optionally scoped by directory. | — |
@@ -137,6 +138,7 @@ The same `rules:` block can instead live under a top-level `many_lints:` key in
 | `avoid_passing_bloc_to_bloc` | Prevent Bloc/Cubit classes from depending on other Bloc/Cubit instances. | — |
 | `avoid_passing_build_context_to_blocs` | Prevent passing BuildContext to Bloc or Cubit classes. | — |
 | `avoid_public_notifier_properties` | Prevent public fields, getters, and setters on Notifier classes. | — |
+| `avoid_raw_sql_sqlite_placeholders` | Avoid SQLite '?' placeholders in raw Drift SQL queries. | — |
 | `avoid_recursive_widget_calls` | Don't build a widget from inside its own build method. | — |
 | `avoid_redundant_async` | Flag an async function that never awaits. | — |
 | `avoid_redundant_else` | Drop the else when the if branch always exits. | Yes |

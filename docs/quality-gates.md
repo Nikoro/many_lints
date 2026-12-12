@@ -32,7 +32,10 @@ example verification and documentation generation. This exception does not allow
 comments in implementation code, build scripts or ordinary documentation sources.
 
 Rule tests use the existing `test/<rule>_test.dart` layout, including reflective
-`test_*` methods. `commit_gate.toml` maps helpers to their owning behavioral suites,
+`test_*` methods. `test/analysis_options.yaml` disables
+`non_constant_identifier_names` for them because `test_reflective_loader`
+requires the snake_case `test_` prefix. `commit_gate.toml` maps helpers to their
+owning behavioral suites,
 fixes to the actual fix-output batch exercising their registration, and assists
 to the real PluginServer assist-output tests. These are existing behavior tests,
 not a claim that the default simulated layout uncovered hundreds of untested rules.
@@ -50,6 +53,11 @@ Run formatting with the primary-constructors experiment, `dart analyze --fatal-i
 `dart run tool/verify_documentation.dart`, `dart run tool/verify_examples.dart`, the
 complete `dart test` suite, and `bun run build` from `docs/`. The rule examples and
 assist fixtures assert actual plugin behavior. See `CONTRIBUTING.md` for commands.
+The example package pins `analyzer` and `meta` through `dependency_overrides` so
+verified examples resolve against the same analyzer the plugin builds with;
+otherwise `flutter_test` drags in analyzer 10.x and the Flutter SDK pins meta
+1.18.0, and the examples would demonstrate the plugin against a different
+analyzer than it ships with.
 
 ## Developer analysis tools
 

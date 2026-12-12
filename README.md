@@ -203,7 +203,7 @@ for shared-config setups.
 
 ## Available Lints
 
-264 lints with 107 quick fixes. All are off by default — enable selected rules by name,
+266 lints with 107 quick fixes. All are off by default — enable selected rules by name,
 use a [preset](#presets), or combine a preset with per-rule overrides. Each rule links to
 its full documentation with examples and fix details.
 
@@ -212,7 +212,7 @@ its full documentation with examples and fix details.
 | [Class Naming](https://nikoro.github.io/many_lints/docs/rules/#class-naming) | 12 | Class and type naming conventions |
 | [Architecture](https://nikoro.github.io/many_lints/docs/rules/#architecture) | 8 | Configurable bans and module entry-point boundaries |
 | [Bloc / Riverpod](https://nikoro.github.io/many_lints/docs/rules/#bloc-riverpod) | 12 | BLoC and Riverpod state management patterns |
-| [Riverpod State](https://nikoro.github.io/many_lints/docs/rules/#riverpod-state) | 9 | Riverpod-specific state rules |
+| [Riverpod State](https://nikoro.github.io/many_lints/docs/rules/#riverpod-state) | 10 | Riverpod-specific state rules |
 | [Async Safety](https://nikoro.github.io/many_lints/docs/rules/#async-safety) | 12 | Async/await and state mutation safety |
 | [fpdart](https://nikoro.github.io/many_lints/docs/rules/#fpdart) | 24 | Functional error handling with Either, Option and TaskEither |
 | [Widget Best Practices](https://nikoro.github.io/many_lints/docs/rules/#widget-best-practices) | 25 | General widget best practices |
@@ -227,7 +227,7 @@ its full documentation with examples and fix details.
 | [Hook Rules](https://nikoro.github.io/many_lints/docs/rules/#hook-rules) | 4 | Flutter Hooks conventions |
 | [Testing Rules](https://nikoro.github.io/many_lints/docs/rules/#testing-rules) | 8 | Testing best practices and matchers |
 | [Resource Management](https://nikoro.github.io/many_lints/docs/rules/#resource-management) | 5 | Resource cleanup and disposal |
-| [Code Quality](https://nikoro.github.io/many_lints/docs/rules/#code-quality) | 35 | General code quality improvements |
+| [Code Quality](https://nikoro.github.io/many_lints/docs/rules/#code-quality) | 36 | General code quality improvements |
 | [Formatting](https://nikoro.github.io/many_lints/docs/rules/#formatting) | 3 | Literal formatting conventions |
 
 ## Available Assists

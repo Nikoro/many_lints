@@ -32,8 +32,7 @@ jobs:
       - name: Check duplicate code
         run: tool/python.sh scripts/quality/check_duplicates.py
       - uses: oven-sh/setup-bun@v2
-      # Must come after flutter-action: this action performs the OIDC exchange
-      # that authenticates `dart pub publish`, and its Dart must win in PATH.
+      # Edge case: setup-dart must run after flutter-action for OIDC auth and PATH precedence
       - uses: dart-lang/setup-dart@v1
       - name: Cache pub dependencies
         uses: actions/cache@v6
@@ -97,10 +96,7 @@ jobs:
       - name: Dry run publish
         run: dart pub publish --dry-run
       
-      # Re-mint the OIDC credential immediately before uploading. setup-dart
-      # exchanges it once, near the start of the job, and pub.dev rejects it
-      # with "Invalid JWT token: invalid timestamps" if the gates above push
-      # the upload past its validity window.
+      # Edge case: re-mint OIDC token right before publish so long gates do not expire the JWT
       - name: Refresh pub.dev credentials
         uses: dart-lang/setup-dart@v1
 
